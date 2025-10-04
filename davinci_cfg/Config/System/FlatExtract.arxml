@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="0f0d974e-b6e0-4f61-8d43-5d1d6589fca0">
+      <SHORT-NAME>COM</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE UUID="e1884285-b221-4bea-ae1b-d843c906f26d">
+          <SHORT-NAME>VECTOR</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE UUID="89b1929c-f090-469f-aa5a-f6ab142245d8">
+              <SHORT-NAME>CFG</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE UUID="03cf527e-fd6a-48c7-993d-b39a31c1de05">
+                  <SHORT-NAME>WORKFLOW</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE UUID="2e59923d-8157-48f8-9e77-48eab6f9a757">
+                      <SHORT-NAME>SYSDESC</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE UUID="f4cef697-c748-4449-a447-a821b6ed8dbd">
+                          <SHORT-NAME>SYNC</SHORT-NAME>
+                          <ELEMENTS>
+                            <SYSTEM UUID="b440a614-78b6-4246-b34f-4142ab5857d8">
+                              <SHORT-NAME>SYSTEM</SHORT-NAME>
+                              <CATEGORY>ECU_EXTRACT</CATEGORY>
+                              <MAPPINGS>
+                                <SYSTEM-MAPPING UUID="aaa8463f-3cca-4c3a-b624-0fa2e9cdca6d">
+                                  <SHORT-NAME>MAPPINGS</SHORT-NAME>
+                                </SYSTEM-MAPPING>
+                              </MAPPINGS>
+                              <ROOT-SOFTWARE-COMPOSITIONS>
+                                <ROOT-SW-COMPOSITION-PROTOTYPE UUID="fb5183f0-13fd-479c-9eef-0ec530a6df51">
+                                  <SHORT-NAME>COMPOSITIONTYPE</SHORT-NAME>
+                                  <FLAT-MAP-REF DEST="FLAT-MAP">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/FLATMAP</FLAT-MAP-REF>
+                                  <SOFTWARE-COMPOSITION-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/COMPOSITIONTYPE</SOFTWARE-COMPOSITION-TREF>
+                                </ROOT-SW-COMPOSITION-PROTOTYPE>
+                              </ROOT-SOFTWARE-COMPOSITIONS>
+                            </SYSTEM>
+                            <COMPOSITION-SW-COMPONENT-TYPE UUID="cdbaf5b3-7f08-4037-9e20-81d0d8615468">
+                              <SHORT-NAME>COMPOSITIONTYPE</SHORT-NAME>
+                              <ANNOTATIONS>
+                                <ANNOTATION>
+                                  <ANNOTATION-ORIGIN>DV:Flattener</ANNOTATION-ORIGIN>
+                                </ANNOTATION>
+                                <ANNOTATION>
+                                  <LABEL>
+                                    <L-4 L="FOR-ALL">UB:Derived from original system description</L-4>
+                                  </LABEL>
+                                  <ANNOTATION-ORIGIN>DV:Readonly</ANNOTATION-ORIGIN>
+                                </ANNOTATION>
+                              </ANNOTATIONS>
+                              <COMPONENTS>
+                                <SW-COMPONENT-PROTOTYPE UUID="1fe4548b-47f6-43ac-a343-4927b4a23316">
+                                  <SHORT-NAME>BswM</SHORT-NAME>
+                                  <TYPE-TREF DEST="SERVICE-SW-COMPONENT-TYPE">/MICROSAR/BswM_swc/ComponentTypes/BswM</TYPE-TREF>
+                                </SW-COMPONENT-PROTOTYPE>
+                                <SW-COMPONENT-PROTOTYPE UUID="e3394d20-096b-4e59-a224-0e255cbe75d7">
+                                  <SHORT-NAME>Os_OsCore0_swc</SHORT-NAME>
+                                  <TYPE-TREF DEST="SERVICE-SW-COMPONENT-TYPE">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc</TYPE-TREF>
+                                </SW-COMPONENT-PROTOTYPE>
+                                <SW-COMPONENT-PROTOTYPE UUID="f30abb96-b130-4a78-bfa1-e517a86fe150">
+                                  <SHORT-NAME>EcuM</SHORT-NAME>
+                                  <TYPE-TREF DEST="SERVICE-SW-COMPONENT-TYPE">/MICROSAR/EcuM_swc/ComponentTypes/EcuM</TYPE-TREF>
+                                </SW-COMPONENT-PROTOTYPE>
+                                <SW-COMPONENT-PROTOTYPE UUID="91341e7d-4688-4028-bb61-9b5a3553d318">
+                                  <SHORT-NAME>CtAp_AppIf</SHORT-NAME>
+                                  <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/ComponentTypes/CtAp_AppIf</TYPE-TREF>
+                                </SW-COMPONENT-PROTOTYPE>
+                              </COMPONENTS>
+                            </COMPOSITION-SW-COMPONENT-TYPE>
+                            <END-TO-END-PROTECTION-SET UUID="91b61558-14f8-4f82-ae4e-9f9760b33174">
+                              <SHORT-NAME>E2EPROTECTIONSET</SHORT-NAME>
+                              <ANNOTATIONS>
+                                <ANNOTATION>
+                                  <ANNOTATION-ORIGIN>DV:Flattener</ANNOTATION-ORIGIN>
+                                </ANNOTATION>
+                              </ANNOTATIONS>
+                            </END-TO-END-PROTECTION-SET>
+                            <PORT-INTERFACE-MAPPING-SET UUID="d6e2eefa-909c-439f-9de1-aad17b5e93e3">
+                              <SHORT-NAME>PORTINTERFACEMAPPINGSET</SHORT-NAME>
+                              <ANNOTATIONS>
+                                <ANNOTATION>
+                                  <ANNOTATION-ORIGIN>DV:Flattener</ANNOTATION-ORIGIN>
+                                </ANNOTATION>
+                              </ANNOTATIONS>
+                            </PORT-INTERFACE-MAPPING-SET>
+                          </ELEMENTS>
+                          <AR-PACKAGES>
+                            <AR-PACKAGE UUID="eb8b009a-3550-4f55-a6ec-cc507668e702">
+                              <SHORT-NAME>REFERENCES</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="DV:CfgReferences">
+                                    <SD GID="16360e14-6554-4014-a794-bfe60456bd44">/COM/VECTOR/CFG/TimingExtensions</SD>
+                                    <SD GID="cdbaf5b3-7f08-4037-9e20-81d0d8615468">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/COMPOSITIONTYPE</SD>
+                                    <SD GID="1fe4548b-47f6-43ac-a343-4927b4a23316">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/COMPOSITIONTYPE/BswM</SD>
+                                    <SD GID="91341e7d-4688-4028-bb61-9b5a3553d318">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/COMPOSITIONTYPE/CtAp_AppIf</SD>
+                                    <SD GID="f30abb96-b130-4a78-bfa1-e517a86fe150">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/COMPOSITIONTYPE/EcuM</SD>
+                                    <SD GID="e3394d20-096b-4e59-a224-0e255cbe75d7">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/COMPOSITIONTYPE/Os_OsCore0_swc</SD>
+                                    <SD GID="07d0deff-c99f-4404-9459-6b5eca2f9d17">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/FLATMAP</SD>
+                                    <SD GID="b440a614-78b6-4246-b34f-4142ab5857d8">/COM/VECTOR/CFG/WORKFLOW/SYSDESC/SYNC/SYSTEM</SD>
+                                    <SD GID="6E6741B2-CCE1-4035-B8AC-DE24E7709C91">/ComponentTypes/CtAp_AppIf</SD>
+                                    <SD GID="5192D53F-A4C2-478E-8B5C-1CB720D16EEC">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_Init_Runnable_InitEvent</SD>
+                                    <SD GID="585EB83F-95D7-41D9-93B4-0F48A5F3A08D">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/TMT_CtAp_AppIf_100ms_Runnable</SD>
+                                    <SD GID="1394FCFD-24B4-4EAA-AF65-F9C88D63AB0B">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/TMT_CtAp_AppIf_20ms_Runnable</SD>
+                                    <SD GID="42BC1985-7F1F-406E-8C8E-0C098559B699">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/TMT_CtAp_AppIf_50ms_Runnable</SD>
+                                    <SD GID="27F70BF4-102B-4A37-AF8F-FC657D2C32B8">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/TMT_CtAp_AppIf_5ms_Runnable</SD>
+                                    <SD GID="275A96BA-50F2-42EF-A5D0-C44A99FEAB5B">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/TMT_Runnable</SD>
+                                    <SD GID="A90B2576-BF0C-4250-9134-A02A64CF371F">/ComponentTypes/CtAp_AppIf_Implementation</SD>
+                                    <SD GID="3BB4AE4A-DA8D-471E-863C-4E21B0612334">/ECUCompositionTypes/ECU_Composition</SD>
+                                    <SD GID="894d9ca1-c4a8-4c76-9295-496dd74442ad">/MICROSAR/BswM_ib_bswmd</SD>
+                                    <SD GID="7e167ba2-6864-45bf-9a5a-67418d489473">/MICROSAR/BswM_ib_bswmd/BswModuleDescriptions</SD>
+                                    <SD GID="9354847e-eb31-4cbc-96e0-d1723d7178b0">/MICROSAR/BswM_ib_bswmd/BswModuleDescriptions/BswM/BswMBehavior</SD>
+                                    <SD GID="dab8f698-f11f-4ed6-835c-98b6a3f64b4f">/MICROSAR/BswM_ib_bswmd/BswModuleDescriptions/BswM/BswMBehavior/BSWM_EXCLUSIVE_AREA_0</SD>
+                                    <SD GID="7c9497dd-59ba-46c5-ac26-8408333c66c2">/MICROSAR/BswM_ib_bswmd/BswModuleDescriptions/BswM/BswMBehavior/BswM_MainFunction</SD>
+                                    <SD GID="1c1e8b27-2419-4eaf-b0f9-3b561b28914f">/MICROSAR/BswM_ib_bswmd/BswModuleDescriptions/BswM/BswMBehavior/BswM_MainFunctionTimingEvent0</SD>
+                                    <SD GID="307c3738-8158-4f82-8271-e2f0545554d8">/MICROSAR/BswM_ib_bswmd/BswModuleDescriptions/BswM_MainFunction</SD>
+                                    <SD GID="e4213a88-651a-4f1b-a3d8-ed0e0355daa0">/MICROSAR/BswM_ib_bswmd/XcpEvents</SD>
+                                    <SD GID="44fd732a-dd44-4df2-95a9-ca8c8702eaae">/MICROSAR/BswM_swc</SD>
+                                    <SD GID="812d468a-7190-4bf3-96f6-57cf35726935">/MICROSAR/BswM_swc/BswMMappingSet</SD>
+                                    <SD GID="74d351de-5335-442e-b02d-6787e40209b8">/MICROSAR/BswM_swc/ComponentTypes</SD>
+                                    <SD GID="fd8a1409-0636-464c-b28b-c35ac8160a71">/MICROSAR/BswM_swc/ComponentTypes/BswM</SD>
+                                    <SD GID="8ecb0bbc-a81d-43b6-93cf-4be3b87c11e9">/MICROSAR/BswM_swc/ComponentTypes/BswM/BswMInternalBehavior</SD>
+                                    <SD GID="c59f763b-1c87-4529-abaa-bd747b626834">/MICROSAR/BswM_swc/ComponentTypes/BswM/BswMInternalBehavior/BswM_MainFunction</SD>
+                                    <SD GID="911db244-7012-429f-a771-fe8845df6e31">/MICROSAR/BswM_swc/ComponentTypes/BswM/BswMInternalBehavior/Timer_BswM_MainFunction</SD>
+                                    <SD GID="6bfa267b-f20c-4a46-86c6-86ad2323caa7">/MICROSAR/BswM_swc/ComponentTypes/BswMImplementation/BswMResourceConsumption/BswM_START_SEC_CODE</SD>
+                                    <SD GID="556beee7-91f0-4477-b294-1dc6e50e0b2f">/MICROSAR/BswM_swc/ComponentTypes/BswMImplementation/BswMResourceConsumption/BswM_START_SEC_CONST_UNSPECIFIED</SD>
+                                    <SD GID="59a34050-6861-4cf2-8033-826bcae5dc46">/MICROSAR/BswM_swc/ComponentTypes/BswMImplementation/BswMResourceConsumption/BswM_START_SEC_VAR_INIT_UNSPECIFIED</SD>
+                                    <SD GID="6286f853-0047-42dd-aa97-42621b975fdd">/MICROSAR/BswM_swc/ComponentTypes/BswMImplementation/BswMResourceConsumption/BswM_START_SEC_VAR_NOINIT_UNSPECIFIED</SD>
+                                    <SD GID="2d5381b3-08f1-47dc-9911-8d4ebc1dd7c8">/MICROSAR/BswM_swc/ComponentTypes/BswMImplementation/BswMResourceConsumption/BswM_START_SEC_VAR_ZERO_INIT_UNSPECIFIED</SD>
+                                    <SD GID="2b0b44a5-9a94-4392-88c1-c55377f80a76">/MICROSAR/EcuM_ib_bswmd</SD>
+                                    <SD GID="2cf74694-20cd-43f2-8067-a57319d6befb">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions</SD>
+                                    <SD GID="03d0c4ab-51cb-4b3f-b6c5-b0263381167a">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior</SD>
+                                    <SD GID="b085802b-125b-4527-b951-1dde79b2906a">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior/ECUM_EXCLUSIVE_AREA_0</SD>
+                                    <SD GID="a66e71d0-0a12-4124-9522-60a11f836abe">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior/ECUM_EXCLUSIVE_AREA_1</SD>
+                                    <SD GID="617993d0-31b9-4631-9968-beb45c05ae57">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior/ECUM_EXCLUSIVE_AREA_2</SD>
+                                    <SD GID="a865d101-e4a9-48ce-9238-8bb6beda3dcd">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior/ECUM_EXCLUSIVE_AREA_3</SD>
+                                    <SD GID="83368ca7-96b8-4917-8978-ae18e05da353">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior/EcuM_MainFunction</SD>
+                                    <SD GID="3b0fdf86-9fbd-45b0-94d6-739be2fc3eaf">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM/EcuMBehavior/EcuM_MainFunctionTimingEvent0</SD>
+                                    <SD GID="3fcf64c9-4b39-449a-8dbb-bd0d4a859abb">/MICROSAR/EcuM_ib_bswmd/BswModuleDescriptions/EcuM_MainFunction</SD>
+                                    <SD GID="22f9d069-1a0d-4c38-abbb-c6b431a061bb">/MICROSAR/EcuM_ib_bswmd/XcpEvents</SD>
+                                    <SD GID="8ee36add-263c-40bc-8e3b-7e8f8d8874bb">/MICROSAR/EcuM_swc</SD>
+                                    <SD GID="4c50a6a7-9f30-4a97-a27b-fcc4a2c4fcb2">/MICROSAR/EcuM_swc/ComponentTypes</SD>
+                                    <SD GID="17b7c7a3-b45d-44b0-9ffd-a73e3b1cb43d">/MICROSAR/EcuM_swc/ComponentTypes/EcuM</SD>
+                                    <SD GID="d0ce2657-c101-486c-bcb0-d4568fe7d80d">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior</SD>
+                                    <SD GID="1d9c0b9d-6f8a-494d-b739-b7ef6454a622">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/EcuM_MainFunction</SD>
+                                    <SD GID="4d173493-7f75-429e-ae90-7541b2ca5aa1">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/EcuM_MainFunction/ModeSwitchPointEcuM_MainFunction_currentMode_currentMode</SD>
+                                    <SD GID="f00974d8-f581-408d-89d9-bf41414eb0f0">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/GetBootTarget</SD>
+                                    <SD GID="7e801dc1-5497-4293-8628-89ce6cfd81f4">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/GetLastShutdownTarget</SD>
+                                    <SD GID="64de32ba-81ac-4638-993e-56104e9ff5c7">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/GetShutdownCause</SD>
+                                    <SD GID="752ee15c-5f9f-4364-a251-35ce14127f76">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/GetShutdownTarget</SD>
+                                    <SD GID="da6d1965-830a-49f7-a622-98763ff8f24d">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/GetStateWrapper</SD>
+                                    <SD GID="f36a2a8e-eeb5-4949-8f6b-45efc3ed31d2">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventGetBootTarget_GetBootTarget_EcuM_BootTarget</SD>
+                                    <SD GID="3ba9e4bc-e8f3-47bd-8255-11a9e519ce59">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventGetLastShutdownTarget_GetLastShutdownTarget_EcuM_ShutdownTarget</SD>
+                                    <SD GID="4c217d49-73e8-4697-90dc-716658720d30">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventGetShutdownCause_GetShutdownCause_EcuM_ShutdownTarget</SD>
+                                    <SD GID="416122f6-3a9b-4acc-9c7a-a6542ac783ab">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventGetShutdownTarget_GetShutdownTarget_EcuM_ShutdownTarget</SD>
+                                    <SD GID="35f6ad99-ec46-4e8c-bf4d-c9c9b14ba4e9">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventGetStateWrapper_GetStateWrapper_StateRequest_EcuMConf_EcuMFixedUserConfig_EcuMFixedUserConfig</SD>
+                                    <SD GID="53281f30-cff4-4d25-82ef-caa8cc743182">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventReleasePOSTRUN_ReleasePOSTRUN_StateRequest_EcuMConf_EcuMFixedUserConfig_EcuMFixedUserConfig</SD>
+                                    <SD GID="333c61ad-b745-4acf-9eca-b56f80c6e559">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventReleaseRUN_ReleaseRUN_StateRequest_EcuMConf_EcuMFixedUserConfig_EcuMFixedUserConfig</SD>
+                                    <SD GID="916bdc06-8977-4ff9-8845-e0ceb70d2ce9">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventRequestPOSTRUN_RequestPOSTRUN_StateRequest_EcuMConf_EcuMFixedUserConfig_EcuMFixedUserConfig</SD>
+                                    <SD GID="171e8a37-013a-40c8-83d1-acd01a0e811b">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventRequestRUN_RequestRUN_StateRequest_EcuMConf_EcuMFixedUserConfig_EcuMFixedUserConfig</SD>
+                                    <SD GID="9b791e1b-8eac-48ef-9129-4e4067ece8c4">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventSelectBootTarget_SelectBootTarget_EcuM_BootTarget</SD>
+                                    <SD GID="08cf76fa-7a09-4da9-a161-2ef529912eb5">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventSelectShutdownCause_SelectShutdownCause_EcuM_ShutdownTarget</SD>
+                                    <SD GID="671ea546-fb02-4160-aa12-8ca090197628">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/OpEventSelectShutdownTarget_SelectShutdownTarget_EcuM_ShutdownTarget</SD>
+                                    <SD GID="d43acb1e-2734-4a13-8e4f-4ae2cec3f952">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/ReleasePOSTRUN</SD>
+                                    <SD GID="c6b6d796-0819-47e2-b7e4-151a6db38671">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/ReleaseRUN</SD>
+                                    <SD GID="727860bd-533e-4c04-a51a-a17291cb0aef">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/RequestPOSTRUN</SD>
+                                    <SD GID="1440c3f1-3a86-4aed-aad8-5a7a44a4b984">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/RequestRUN</SD>
+                                    <SD GID="a14e53c9-fadc-41a4-a2ec-84aff115ab49">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/SelectBootTarget</SD>
+                                    <SD GID="44fa7455-b0ff-4501-b852-756b4bef4907">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/SelectShutdownCause</SD>
+                                    <SD GID="5ef9d6f0-9959-489c-8c9b-c7158c3ffd83">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/SelectShutdownTarget</SD>
+                                    <SD GID="7491fb1a-e9e7-4780-a74f-b36cc2c372e0">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuMInternalBehavior/Timer_EcuM_MainFunction</SD>
+                                    <SD GID="a7045f7c-885c-49d4-9793-7042bbbf92e9">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuM_BootTarget</SD>
+                                    <SD GID="b43a98fe-bbf2-494f-932f-428dda64f830">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/EcuM_ShutdownTarget</SD>
+                                    <SD GID="1db6bd44-9567-4333-8e5f-a162cbbe4887">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/StateRequest_EcuMConf_EcuMFixedUserConfig_EcuMFixedUserConfig</SD>
+                                    <SD GID="8726d50d-20e6-4b2d-b59c-28914d31fed5">/MICROSAR/EcuM_swc/ComponentTypes/EcuM/currentMode</SD>
+                                    <SD GID="a256873e-1c05-4057-bee3-a3b7b107e3eb">/MICROSAR/EcuM_swc/ComponentTypes/EcuMImplementation/EcuMResourceConsumption/EcuM_START_SEC_CODE</SD>
+                                    <SD GID="daa61d7e-2e5f-4851-8eb4-d09681926c41">/MICROSAR/EcuM_swc/ComponentTypes/EcuMImplementation/EcuMResourceConsumption/EcuM_START_SEC_CONST_UNSPECIFIED</SD>
+                                    <SD GID="efa4885f-7cc5-4cb6-903e-bbe54d39e363">/MICROSAR/EcuM_swc/ComponentTypes/EcuMImplementation/EcuMResourceConsumption/EcuM_START_SEC_VAR_INIT_UNSPECIFIED</SD>
+                                    <SD GID="936b09ad-3335-4911-ba31-4c1ec2bfadac">/MICROSAR/EcuM_swc/ComponentTypes/EcuMImplementation/EcuMResourceConsumption/EcuM_START_SEC_VAR_NOINIT_UNSPECIFIED</SD>
+                                    <SD GID="dc12093e-0e77-4c31-81d4-fb0aad619655">/MICROSAR/EcuM_swc/ComponentTypes/EcuMImplementation/EcuMResourceConsumption/EcuM_START_SEC_VAR_ZERO_INIT_UNSPECIFIED</SD>
+                                    <SD GID="56317ec6-29b5-4750-9af2-3539371e00b1">/MICROSAR/EcuM_swc/DataTypes</SD>
+                                    <SD GID="66d62cb7-6501-46d8-950d-7c30ebc3d6b9">/MICROSAR/EcuM_swc/DataTypes/CompuMethods</SD>
+                                    <SD GID="14a96ade-763e-46b8-a352-51b2e14abc7b">/MICROSAR/EcuM_swc/DataTypes/CompuMethods/EcuM_BootTargetType</SD>
+                                    <SD GID="2a08da81-5ff3-414f-8e91-d3bbb4855433">/MICROSAR/EcuM_swc/DataTypes/CompuMethods/EcuM_StateType</SD>
+                                    <SD GID="3e36073b-f477-4c79-b585-24a054fcfd7b">/MICROSAR/EcuM_swc/DataTypes/CompuMethods/EcuM_UserType</SD>
+                                    <SD GID="3a58240f-df79-4aa9-8329-a14d8c72fc46">/MICROSAR/EcuM_swc/DataTypes/DataConstrs</SD>
+                                    <SD GID="ba6c49de-ccd7-4d3c-8198-734559b2e857">/MICROSAR/EcuM_swc/DataTypes/DataConstrs/EcuM_BootTargetType_Constr</SD>
+                                    <SD GID="23ad050a-7d3e-4933-ac47-4bdea7870f26">/MICROSAR/EcuM_swc/DataTypes/DataConstrs/EcuM_ModeType_Constr</SD>
+                                    <SD GID="844a43d1-0ac8-42cc-9725-8b7e8d62abfc">/MICROSAR/EcuM_swc/DataTypes/DataConstrs/EcuM_ShutdownCauseType_Constr</SD>
+                                    <SD GID="52f65fa6-2ff6-4922-b2f9-d7a69745d561">/MICROSAR/EcuM_swc/DataTypes/DataConstrs/EcuM_StateType_Constr</SD>
+                                    <SD GID="7089292d-9717-43ca-b253-dccbdfd0e3ca">/MICROSAR/EcuM_swc/DataTypes/DataConstrs/EcuM_TimeType_Constr</SD>
+                                    <SD GID="100ad32c-7a03-4889-8465-803d380ec250">/MICROSAR/EcuM_swc/DataTypes/DataConstrs/EcuM_UserType_Constr</SD>
+                                    <SD GID="2deca226-a44d-499c-b7b9-9a079c9f2004">/MICROSAR/EcuM_swc/DataTypes/EcuM_BootTargetType</SD>
+                                    <SD GID="23c83509-c481-4105-af00-34a37dd556b2">/MICROSAR/EcuM_swc/DataTypes/EcuM_ModeType</SD>
+                                    <SD GID="6cfc67b9-84c8-478a-b3ff-b4a37c1dcb7a">/MICROSAR/EcuM_swc/DataTypes/EcuM_ShutdownCauseType</SD>
+                                    <SD GID="2a00894e-ddc1-4abc-aa24-a8a96e614e05">/MICROSAR/EcuM_swc/DataTypes/EcuM_StateType</SD>
+                                    <SD GID="63aaae93-8ffe-4909-b68d-8cd7403b21ad">/MICROSAR/EcuM_swc/DataTypes/EcuM_TimeType</SD>
+                                    <SD GID="9aed4483-4af8-4a57-ae03-15aa5efb9cb2">/MICROSAR/EcuM_swc/DataTypes/EcuM_UserType</SD>
+                                    <SD GID="ddedce99-55e3-4729-97ac-df5b86bb9698">/MICROSAR/EcuM_swc/EcuMMode_DataTypeMappingSet</SD>
+                                    <SD GID="0d4b7e58-8034-423b-9856-f4201427b4f9">/MICROSAR/EcuM_swc/EcuM_Mode</SD>
+                                    <SD GID="7e920218-2573-4b5d-b5c6-1103b67f807c">/MICROSAR/EcuM_swc/EcuM_Mode/POST_RUN</SD>
+                                    <SD GID="07917b9d-3377-4962-8a67-19ec77c31fb5">/MICROSAR/EcuM_swc/EcuM_Mode/RUN</SD>
+                                    <SD GID="bef39e07-2ebb-43ff-bf51-2e7868020b40">/MICROSAR/EcuM_swc/EcuM_Mode/SHUTDOWN</SD>
+                                    <SD GID="1a6cfc5a-711e-4b95-87d6-52e84e60273a">/MICROSAR/EcuM_swc/EcuM_Mode/SLEEP</SD>
+                                    <SD GID="4f79918a-4489-4669-8782-b04602ae305f">/MICROSAR/EcuM_swc/EcuM_Mode/STARTUP</SD>
+                                    <SD GID="5af4e8a4-474b-4ed4-af4a-b1358d941c90">/MICROSAR/EcuM_swc/EcuM_Mode/WAKE_SLEEP</SD>
+                                    <SD GID="efd22705-a644-486f-85cb-331e0aacb8c5">/MICROSAR/EcuM_swc/Interfaces</SD>
+                                    <SD GID="4e2cab6c-1bf9-407a-b488-1da57b94eaac">/MICROSAR/EcuM_swc/Interfaces/EcuM_BootTarget</SD>
+                                    <SD GID="33855977-6891-40ec-87fd-d9610bb76c49">/MICROSAR/EcuM_swc/Interfaces/EcuM_BootTarget/E_NOT_OK</SD>
+                                    <SD GID="f0b47ba0-7030-4498-bccb-3d88eca16077">/MICROSAR/EcuM_swc/Interfaces/EcuM_BootTarget/GetBootTarget</SD>
+                                    <SD GID="a38ce897-621a-4ccb-879a-f18ce0dae65a">/MICROSAR/EcuM_swc/Interfaces/EcuM_BootTarget/GetBootTarget/BootTarget</SD>
+                                    <SD GID="4e6a3c18-2f51-45f5-8bb3-4577815cc03a">/MICROSAR/EcuM_swc/Interfaces/EcuM_BootTarget/SelectBootTarget</SD>
+                                    <SD GID="6b9164e7-0e1d-475b-926c-cbea0597b04f">/MICROSAR/EcuM_swc/Interfaces/EcuM_BootTarget/SelectBootTarget/BootTarget</SD>
+                                    <SD GID="61caa669-b518-43f7-b754-58314a7c66fd">/MICROSAR/EcuM_swc/Interfaces/EcuM_CurrentMode</SD>
+                                    <SD GID="9e898f67-4d8d-470b-8386-46bcf80a7d1d">/MICROSAR/EcuM_swc/Interfaces/EcuM_CurrentMode/currentMode</SD>
+                                    <SD GID="ba3ed3e9-51c9-4d7c-9624-03080c12a85c">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget</SD>
+                                    <SD GID="ec28c2f6-08b1-4167-a6a4-b3a5e636d8a1">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/E_NOT_OK</SD>
+                                    <SD GID="dbb87f14-d86e-4296-b202-2313630c0d67">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetLastShutdownTarget</SD>
+                                    <SD GID="9d033801-e358-40fe-b26a-b0ef9e34992f">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetLastShutdownTarget/resetSleepMode</SD>
+                                    <SD GID="fe19e428-52c7-444a-bdde-d6097a4c0437">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetLastShutdownTarget/target</SD>
+                                    <SD GID="6b7c563c-1da9-4989-963f-2f8475690b01">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetShutdownCause</SD>
+                                    <SD GID="b0a040e9-56ef-458e-be70-d900b8ef8bf5">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetShutdownCause/shutdownCause</SD>
+                                    <SD GID="ccf5bb7f-e004-4ac3-9397-6187f3e632ef">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetShutdownTarget</SD>
+                                    <SD GID="d44d4e38-54c4-442c-8cc2-2bdfeff8bd13">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetShutdownTarget/resetSleepMode</SD>
+                                    <SD GID="db58cfe7-cbc8-4921-ac27-010609bbea2b">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/GetShutdownTarget/target</SD>
+                                    <SD GID="34d6a22b-d458-46b7-8f4d-bab4c974eb0d">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/SelectShutdownCause</SD>
+                                    <SD GID="f7ba148a-3727-4f27-8e9a-1fbc5bcc98a7">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/SelectShutdownCause/shutdownCause</SD>
+                                    <SD GID="01f1b41b-0518-4ae0-a09a-44f3552bd752">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/SelectShutdownTarget</SD>
+                                    <SD GID="476fccca-5840-4756-bbc0-324616806305">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/SelectShutdownTarget/resetSleepMode</SD>
+                                    <SD GID="65378482-f7a1-4c7d-ac8b-7e4b219380a4">/MICROSAR/EcuM_swc/Interfaces/EcuM_ShutdownTarget/SelectShutdownTarget/targetState</SD>
+                                    <SD GID="3f4f0a49-6645-409f-9c6e-ec20fac6ea3c">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest</SD>
+                                    <SD GID="f5c5ae55-c9a9-4645-a2cc-f46168c88b29">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/E_NOT_OK</SD>
+                                    <SD GID="30e411c8-abdf-4dd2-99d7-2b970501940a">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/GetStateWrapper</SD>
+                                    <SD GID="0d053f6f-e5c4-4d13-aff9-947f6c3f1bf1">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/GetStateWrapper/state</SD>
+                                    <SD GID="96d9e2be-b3a3-4029-b791-dbe6776d102e">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/ReleasePOSTRUN</SD>
+                                    <SD GID="9813214d-7cfd-4e63-aed6-6058d95c98a0">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/ReleaseRUN</SD>
+                                    <SD GID="8890c9e8-61ad-4713-926e-370d0c148b88">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/RequestPOSTRUN</SD>
+                                    <SD GID="cabdcbf2-2f33-4df8-a2fd-ce4047684602">/MICROSAR/EcuM_swc/Interfaces/EcuM_StateRequest/RequestRUN</SD>
+                                    <SD GID="e4ab7b06-7fab-405e-9932-71b79bfb7c9a">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_CONST</SD>
+                                    <SD GID="f71b5604-ffbc-4098-8b15-0fa49f84bbf1">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_CONST_FAST</SD>
+                                    <SD GID="a8ca7e63-e26c-4db8-82c4-3559c9c7809b">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_CLEARED</SD>
+                                    <SD GID="c7229a5c-46a1-4ec7-a393-b37c2d442475">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_FAST_CLEARED</SD>
+                                    <SD GID="0f167c84-38fd-43ea-9275-864894682b33">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_FAST_INIT</SD>
+                                    <SD GID="ca8a9385-e40a-43ef-8887-3f1bb596fad4">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_FAST_NO_INIT</SD>
+                                    <SD GID="6a53730a-65af-43e3-9179-0b1acdfb2c4f">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_INIT</SD>
+                                    <SD GID="b63b5d29-f4e2-4847-82d5-006f51e7b399">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_NOCACHE_CLEARED</SD>
+                                    <SD GID="21872b1f-6e44-42ed-b917-bb687f1f7b38">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_NOCACHE_INIT</SD>
+                                    <SD GID="ed972e0a-da4c-43de-b17c-9d9ac91f9fd7">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_NOCACHE_NO_INIT</SD>
+                                    <SD GID="33af929e-ea1d-4e42-992e-78cc2f1a242c">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_NO_INIT</SD>
+                                    <SD GID="1aff4436-aa30-411e-a133-9662826b89e3">/MICROSAR/Os_ib_bswmd/SwAddrMethods/GLOBALSHARED_VAR_SAVED_ZONE</SD>
+                                    <SD GID="449e8644-43cd-4ad1-97a8-35668f99f23e">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_CONST</SD>
+                                    <SD GID="52815d39-a6a4-48cf-a942-0e092cc092b7">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_CONST_FAST</SD>
+                                    <SD GID="df221d4e-ed23-40ee-ba1e-c7d368efcbb6">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_CLEARED</SD>
+                                    <SD GID="95098ca5-aead-4759-af7f-55c7b1575df5">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_FAST_CLEARED</SD>
+                                    <SD GID="a591d2e7-7ed1-40d0-95fd-e473d06c02d5">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_FAST_INIT</SD>
+                                    <SD GID="a73c9e17-9efa-4d6e-b8c4-c2b8854cba78">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_FAST_NO_INIT</SD>
+                                    <SD GID="95cdffb5-b592-4f3a-b327-f7d037abed62">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_INIT</SD>
+                                    <SD GID="b90d4196-5447-49b3-9b49-bd040284777e">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_NOCACHE_CLEARED</SD>
+                                    <SD GID="46268024-5572-4502-84e5-62a4e5b7607f">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_NOCACHE_INIT</SD>
+                                    <SD GID="ef2e8832-b8da-46ce-91c2-734dc7159eaf">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_NOCACHE_NO_INIT</SD>
+                                    <SD GID="1db887b2-3237-4843-9ccc-8097f611d523">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_NO_INIT</SD>
+                                    <SD GID="725bdbd3-86f5-4352-b1b0-9c69d8fb62f0">/MICROSAR/Os_ib_bswmd/SwAddrMethods/SystemApplication_OsCore0_VAR_SAVED_ZONE</SD>
+                                    <SD GID="c4543edb-0bc4-4046-9f15-80c93104844f">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc</SD>
+                                    <SD GID="5a10efba-232f-4045-a5a4-a11330352675">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc/OsService_SystemTimer</SD>
+                                    <SD GID="ecadeadd-ca1a-4294-90b9-fd38ba620138">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc/Os_OsCore0_swcInternalBehavior</SD>
+                                    <SD GID="db357d9d-9b09-498e-9436-582f84f6916f">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc/Os_OsCore0_swcInternalBehavior/GetCounterValue</SD>
+                                    <SD GID="eef95fc4-792b-4dae-b73f-a911eb34438b">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc/Os_OsCore0_swcInternalBehavior/GetElapsedValue</SD>
+                                    <SD GID="f201816f-1133-4634-8b18-19e87c423945">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc/Os_OsCore0_swcInternalBehavior/OpEventGetCounterValue_GetCounterValue_OsService_SystemTimer</SD>
+                                    <SD GID="d8ad2b3e-ccf3-4899-b8f3-bc1799cfb987">/MICROSAR/Os_swc/ComponentTypes/Os_OsCore0_swc/Os_OsCore0_swcInternalBehavior/OpEventGetElapsedValue_GetElapsedValue_OsService_SystemTimer</SD>
+                                    <SD GID="d71100e0-6b95-46ce-882b-69a84e2fbf39">/MICROSAR/Os_swc/DataTypes/CounterType</SD>
+                                    <SD GID="009e4aaa-2956-4385-8ba7-5417a018e7c9">/MICROSAR/Os_swc/DataTypes/DataConstrs/CounterType_Constr</SD>
+                                    <SD GID="3c963b67-2794-4849-99d6-1ab6fb297145">/MICROSAR/Os_swc/DataTypes/DataConstrs/TimeInMicrosecondsType_Constr</SD>
+                                    <SD GID="a05960a7-340c-495d-bf27-96bb64647d52">/MICROSAR/Os_swc/DataTypes/TimeInMicrosecondsType</SD>
+                                    <SD GID="f1a17a0e-d1c0-4f56-9a9e-6c2e1c17dd96">/MICROSAR/Os_swc/Interfaces/Os_Service</SD>
+                                    <SD GID="008e183a-dbf1-4787-aa1b-290732b600c3">/MICROSAR/Os_swc/Interfaces/Os_Service/E_OK</SD>
+                                    <SD GID="fd7811b7-f4b0-466d-a51f-49825adba3e7">/MICROSAR/Os_swc/Interfaces/Os_Service/E_OS_ID</SD>
+                                    <SD GID="68f32397-88c7-4a30-b998-d83272b1b1b5">/MICROSAR/Os_swc/Interfaces/Os_Service/E_OS_VALUE</SD>
+                                    <SD GID="f3347955-49ec-4811-9fd9-c3a2231c68c3">/MICROSAR/Os_swc/Interfaces/Os_Service/GetCounterValue</SD>
+                                    <SD GID="2a29e7b7-3017-4914-8d3a-35fbfb599eb8">/MICROSAR/Os_swc/Interfaces/Os_Service/GetCounterValue/Value</SD>
+                                    <SD GID="7f5ede6a-8e06-4376-8718-e569ff960e72">/MICROSAR/Os_swc/Interfaces/Os_Service/GetElapsedValue</SD>
+                                    <SD GID="e875b675-c20c-4004-aa70-d7f7c21c89ab">/MICROSAR/Os_swc/Interfaces/Os_Service/GetElapsedValue/ElapsedValue</SD>
+                                    <SD GID="53b7adc6-1c1c-490c-8ffc-acc5db1714bb">/MICROSAR/Os_swc/Interfaces/Os_Service/GetElapsedValue/Value</SD>
+                                    <SD GID="b408ae01-3a66-42a4-a1cd-4ff53a690a49">/MICROSAR/PlatformDevelopmentFunctions</SD>
+                                    <SD GID="1353d9f0-2868-4c49-9603-d531e5fe1ed2">/MICROSAR/Rte_ib_bswmd</SD>
+                                    <SD GID="d54312ac-961e-45be-b467-76aa4255f751">/MICROSAR/Rte_ib_bswmd/BswModuleDescriptions</SD>
+                                    <SD GID="b502851e-89b8-4632-9203-a0b26a583a0b">/MICROSAR/Rte_ib_bswmd/BswModuleDescriptions/Rte/RteBehavior</SD>
+                                    <SD GID="37a4728d-c86d-4940-92ce-31784433242e">/MICROSAR/Rte_ib_bswmd/XcpEvents</SD>
+                                    <SD GID="AF35D1D4-4362-4055-B014-780FA6F9E75B">/Predefined_DEV/CompuMethods/Dem_UdsStatusByteType</SD>
+                                    <SD GID="F2570AA0-D6E5-4217-80F7-5F60B8778133">/Predefined_DEV/CompuMethods/NvM_RequestResultType</SD>
+                                    <SD GID="007B24D3-5C46-4986-B3CA-31D71FEDD510">/Predefined_DEV/CompuMethods/NvM_ServiceIdType</SD>
+                                    <SD GID="C03D631B-1407-44BB-AD1D-14444D607AC2">/Predefined_DEV/DataConstraints/Dem_UdsStatusByteType</SD>
+                                    <SD GID="BFD05982-482E-4C42-9D53-AEC2E5E9005D">/Predefined_DEV/ImplementationDataTypes/Dem_UdsStatusByteType</SD>
+                                    <SD GID="91037BEA-8260-4D81-AF92-D77F36795EEF">/Predefined_DEV/ImplementationDataTypes/NvM_RequestResultType</SD>
+                                    <SD GID="E8567FAC-3DF7-4B9A-AE12-961DD3DAE8F3">/Predefined_DEV/ImplementationDataTypes/NvM_ServiceIdType</SD>
+                                    <SD GID="4C2A25CC-37AD-475E-9DBB-130FFB6A501C">/Predefined_DEV/PortInterfaces/CallbackDTCStatusChange/E_NOT_OK</SD>
+                                    <SD GID="74CED587-616F-4D06-917E-3F53B5BEEA2D">/Predefined_DEV/PortInterfaces/NvMAdministration/E_NOT_OK</SD>
+                                    <SD GID="A7AFD599-1333-460B-8602-E5B8D38BC232">/Predefined_DEV/PortInterfaces/NvMService/E_NOT_OK</SD>
+                                    <SD GID="955CA27E-4944-411C-BAAE-69B1FC02E735">/Predefined_DEV/PortInterfaces/NvMService_AC2/E_NOT_OK</SD>
+                                    <SD GID="AE7C0F3C-1FF2-4885-AC24-720F2C4803CC">/Predefined_DEV/PortInterfaces/NvMService_AC2_DS/E_NOT_OK</SD>
+                                    <SD GID="6972E423-93E3-412A-B274-623A39FD4885">/Predefined_DEV/PortInterfaces/NvMService_AC2_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="F57D208E-3B24-44B1-85E2-6DE677CE2E4C">/Predefined_DEV/PortInterfaces/NvMService_AC2_Defs/E_NOT_OK</SD>
+                                    <SD GID="AC97B486-472E-4E26-9095-534043BD6059">/Predefined_DEV/PortInterfaces/NvMService_AC2_SRBS/E_NOT_OK</SD>
+                                    <SD GID="DD49315B-E90D-42DE-84EB-9038C40AC0F4">/Predefined_DEV/PortInterfaces/NvMService_AC2_SRBS_DS/E_NOT_OK</SD>
+                                    <SD GID="35C3D373-0A95-48FB-A7E8-C6547D847643">/Predefined_DEV/PortInterfaces/NvMService_AC2_SRBS_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="3A6380A3-5689-4BF4-8130-4077BF42A783">/Predefined_DEV/PortInterfaces/NvMService_AC2_SRBS_Defs/E_NOT_OK</SD>
+                                    <SD GID="411B4EE7-B370-4551-84C5-F2CBA01BEF63">/Predefined_DEV/PortInterfaces/NvMService_AC3/E_NOT_OK</SD>
+                                    <SD GID="E970E446-1330-433C-92DD-02B1B320873E">/Predefined_DEV/PortInterfaces/NvMService_AC3_DS/E_NOT_OK</SD>
+                                    <SD GID="37C797B4-27EB-423F-A6B1-ACFC4F2468BA">/Predefined_DEV/PortInterfaces/NvMService_AC3_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="3A6983A4-9F58-4C23-856C-E88B9E309311">/Predefined_DEV/PortInterfaces/NvMService_AC3_Defs/E_NOT_OK</SD>
+                                    <SD GID="0FB784A8-81A7-4D73-A273-2637B6C95B77">/Predefined_DEV/PortInterfaces/NvMService_AC3_SRBS/E_NOT_OK</SD>
+                                    <SD GID="85EB2C6E-0E4E-4FD7-81B6-0A478E1FDCE9">/Predefined_DEV/PortInterfaces/NvMService_AC3_SRBS_DS/E_NOT_OK</SD>
+                                    <SD GID="B317254F-A1D4-4ABA-B790-A9B56185F29F">/Predefined_DEV/PortInterfaces/NvMService_AC3_SRBS_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="5D147234-5CAA-49EC-92C2-8599A89FC2ED">/Predefined_DEV/PortInterfaces/NvMService_AC3_SRBS_Defs/E_NOT_OK</SD>
+                                    <SD GID="C25D8A75-6B98-417F-AE89-B977A098FAE3">/Predefined_DEV/PortInterfaces/NvMService_SRBS/E_NOT_OK</SD>
+                                    <SD GID="6B9A70AB-B127-4BE0-815D-B29710D5293F">/Predefined_DEV/PortInterfaces/NvSWC_NvMAdministration/E_NOT_OK</SD>
+                                    <SD GID="7E3CE6B8-1997-44D8-B698-F6983653F390">/Predefined_DEV/PortInterfaces/NvSWC_NvMService/E_NOT_OK</SD>
+                                    <SD GID="87E31B18-FBF9-45FB-AE02-54D03CC44410">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2/E_NOT_OK</SD>
+                                    <SD GID="86679F7A-9112-41EA-8CE9-7B0B64F8F10E">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_DS/E_NOT_OK</SD>
+                                    <SD GID="2CD9C18B-1508-4E06-AE5B-55EB6ED4AE1E">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="38196A38-C113-403E-8710-D9A4DB2DCB7C">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_Defs/E_NOT_OK</SD>
+                                    <SD GID="212FF34E-F98B-4B8F-A93C-806D768CCA6B">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_SRBS/E_NOT_OK</SD>
+                                    <SD GID="4B0CB611-845A-46B4-8804-A72E3DDBC280">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_SRBS_DS/E_NOT_OK</SD>
+                                    <SD GID="F8510316-D4F5-4099-8C4B-8B535F0DC637">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_SRBS_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="8D4913EF-2DCA-499E-B61F-7A0C820299B6">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC2_SRBS_Defs/E_NOT_OK</SD>
+                                    <SD GID="C3F8628D-F73F-4A7A-839D-42D24BF6C335">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3/E_NOT_OK</SD>
+                                    <SD GID="A406FAE2-1978-4E73-835D-ACE055CE3276">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_DS/E_NOT_OK</SD>
+                                    <SD GID="F6CF58F3-F332-4C16-8B77-3B3431B7291B">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="91D780B3-A8A2-4E9B-842F-B5946B451CCC">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_Defs/E_NOT_OK</SD>
+                                    <SD GID="419091BB-CC3F-4518-9B87-F2C428DE884F">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_SRBS/E_NOT_OK</SD>
+                                    <SD GID="E2B7EDDF-443E-4066-8CC0-428C08FE9932">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_SRBS_DS/E_NOT_OK</SD>
+                                    <SD GID="29D8C45D-AD65-4ADB-A8C0-9051D3BA8EB3">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_SRBS_DS_Defs/E_NOT_OK</SD>
+                                    <SD GID="B0DF499C-5446-40C9-BA84-69FE6BBA9AFA">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_AC3_SRBS_Defs/E_NOT_OK</SD>
+                                    <SD GID="6C11D3FD-1F97-4F18-9F28-AEBD06095420">/Predefined_DEV/PortInterfaces/NvSWC_NvMService_SRBS/E_NOT_OK</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                            </AR-PACKAGE>
+                            <AR-PACKAGE UUID="c8e56e55-dc25-48fd-8749-6a885e3b4c27">
+                              <SHORT-NAME>CFGMAPPING</SHORT-NAME>
+                            </AR-PACKAGE>
+                          </AR-PACKAGES>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

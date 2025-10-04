@@ -1,0 +1,23 @@
+{
+    "files.associations": {
+        "*.c": "c",
+        "std_types.h": "c",
+        "os_hal_derivative_s32k3xxint.h": "c",
+        "os_hal_timer_pit_systick.h": "c",
+        "os_hal_compiler_greenhillsint.h": "c",
+        "ecum_error.h": "c",
+        "bswm_memmap.h": "c",
+        "platformtypes.h": "c",
+        "os_memmap_ossections.h": "c",
+        "os_hal_context_v7m.h": "c",
+        "os_hal_context_v8m.h": "c",
+        "os_hal_derivative_cyt2bxint.h": "c",
+        "os_hal_timer_frt_dummy.h": "c",
+        "os_hal_derivative.h": "c",
+        "intctrl_ip_cfgdefines.h": "c",
+        "rte_memmap.h": "c",
+        "os_memmap.h": "c",
+        "os_memmap_oscode.h": "c",
+        "ctap_appif_memmap.h": "c"
+    }
+}

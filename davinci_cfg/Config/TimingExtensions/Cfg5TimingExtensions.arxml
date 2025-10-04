@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="0f0d974e-b6e0-4f61-8d43-5d1d6589fca0">
+      <SHORT-NAME>COM</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE UUID="e1884285-b221-4bea-ae1b-d843c906f26d">
+          <SHORT-NAME>VECTOR</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE UUID="89b1929c-f090-469f-aa5a-f6ab142245d8">
+              <SHORT-NAME>CFG</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE UUID="16360e14-6554-4014-a794-bfe60456bd44">
+                  <SHORT-NAME>TimingExtensions</SHORT-NAME>
+                  <ELEMENTS>
+                    <ECU-TIMING UUID="af0a3bdc-2e31-4697-ac91-f7c77e76cc87">
+                      <SHORT-NAME>Cfg5TimingExtension</SHORT-NAME>
+                    </ECU-TIMING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

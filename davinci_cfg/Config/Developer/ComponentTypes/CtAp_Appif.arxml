@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--This file was saved with a tool from Vector Informatik GmbH-->
+<AUTOSAR xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd" xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="4A6A54AE-617A-4B66-B424-F0CFF77CF48E">
+      <SHORT-NAME>ComponentTypes</SHORT-NAME>
+      <ELEMENTS>
+        <APPLICATION-SW-COMPONENT-TYPE UUID="6E6741B2-CCE1-4035-B8AC-DE24E7709C91">
+          <SHORT-NAME>CtAp_AppIf</SHORT-NAME>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="3DB6A2E0-CB00-4933-8629-4AA953DDBEEE">
+              <SHORT-NAME>CtAp_AppIf_InternalBehavior</SHORT-NAME>
+              <EVENTS>
+                <TIMING-EVENT UUID="275A96BA-50F2-42EF-A5D0-C44A99FEAB5B">
+                  <SHORT-NAME>TMT_Runnable</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_10ms_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.01</PERIOD>
+                </TIMING-EVENT>
+                <INIT-EVENT UUID="5192D53F-A4C2-478E-8B5C-1CB720D16EEC">
+                  <SHORT-NAME>CtAp_AppIf_Init_Runnable_InitEvent</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_Init_Runnable</START-ON-EVENT-REF>
+                </INIT-EVENT>
+                <TIMING-EVENT UUID="585EB83F-95D7-41D9-93B4-0F48A5F3A08D">
+                  <SHORT-NAME>TMT_CtAp_AppIf_100ms_Runnable</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_100ms_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.1</PERIOD>
+                </TIMING-EVENT>
+                <TIMING-EVENT UUID="42BC1985-7F1F-406E-8C8E-0C098559B699">
+                  <SHORT-NAME>TMT_CtAp_AppIf_50ms_Runnable</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_50ms_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.05</PERIOD>
+                </TIMING-EVENT>
+                <TIMING-EVENT UUID="1394FCFD-24B4-4EAA-AF65-F9C88D63AB0B">
+                  <SHORT-NAME>TMT_CtAp_AppIf_20ms_Runnable</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_20ms_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.02</PERIOD>
+                </TIMING-EVENT>
+                <TIMING-EVENT UUID="27F70BF4-102B-4A37-AF8F-FC657D2C32B8">
+                  <SHORT-NAME>TMT_CtAp_AppIf_5ms_Runnable</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior/CtAp_AppIf_5ms_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.005</PERIOD>
+                </TIMING-EVENT>
+              </EVENTS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="8A26209F-CB15-4B17-96E2-C1937AD86175">
+                  <SHORT-NAME>CtAp_AppIf_10ms_Runnable</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="641A4780-6FFF-4EBD-B4DB-F9D5FC7DDC3D">
+                  <SHORT-NAME>CtAp_AppIf_5ms_Runnable</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="6986FCC2-2178-468F-9ECC-196D2662C422">
+                  <SHORT-NAME>CtAp_AppIf_20ms_Runnable</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="4BA7BDC4-8B7B-4D5D-811B-836C2C57E989">
+                  <SHORT-NAME>CtAp_AppIf_50ms_Runnable</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="72D4B575-BCE8-43BE-B5FA-6C6F794CE700">
+                  <SHORT-NAME>CtAp_AppIf_100ms_Runnable</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="A7E31C72-C4D3-4D1B-AF89-82C0DFCDCCBF">
+                  <SHORT-NAME>CtAp_AppIf_Init_Runnable</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="edve:RunnableKind">
+                        <SD>InitRunnable</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <SUPPORTS-MULTIPLE-INSTANTIATION>false</SUPPORTS-MULTIPLE-INSTANTIATION>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <SWC-IMPLEMENTATION UUID="A90B2576-BF0C-4250-9134-A02A64CF371F">
+          <SHORT-NAME>CtAp_AppIf_Implementation</SHORT-NAME>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/ComponentTypes/CtAp_AppIf/CtAp_AppIf_InternalBehavior</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

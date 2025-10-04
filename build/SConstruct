@@ -1,0 +1,373 @@
+# -*- coding: utf-8 -*-
+from SCons.Script import *
+from SCons.Platform import TempFileMunge
+# =============================
+# 工程配置
+# =============================
+PROJECT_NAME = "firmware"
+BUILD_DIR    = "build"
+
+# ARM 工具链配置
+# CC_PREFIX = "E:/NXP/S32DS.3.6.1/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/arm-none-eabi-"
+CC_PREFIX = "D:/ghs/comp_202114/"
+env = Environment(
+    TOOLS=['gcc', 'ar','gnulink','gas'], # 只加载 GNU
+    # TOOLS=[''], # 只加载 GNU
+    CC = CC_PREFIX + "ccthumb.exe",
+    AS = CC_PREFIX + "ccthumb.exe",
+    AR = CC_PREFIX + "ccthumb.exe",
+    LINK = CC_PREFIX + "ccthumb.exe",
+    # OBJCOPY = CC_PREFIX + "objcopy",
+    # OBJDUMP = CC_PREFIX + "objdump",
+)
+
+env['CPPDEFPREFIX'] 	= '-D'
+env['INCPREFIX']		= '-I'
+env['INCSUFFIX']		= ''
+env['OBJSUFFIX'] 		= '.o'
+env['DEPFILESUFFIX'] 	= '.d'
+env['MAPFILESUFFIX'] 	= '.map'
+env['LIBSUFFIX'] 		= '.lib'
+env['PROGSUFFIX']		= '.elf'
+env['LIBLINKPREFIX']	= '-l:'
+env['LIBDIRPREFIX']		= ''
+env['HEXFILESUFFIX'] 	= '.hex'
+env['S19FILESUFFIX'] 	= '.s19'
+env['ASMSUFFIXES'] 		= ['.asm', '.s']
+env['CPPSUFFIXES'] 		= ['.c','.C','.h','.H']
+
+ASMFLAGS=[
+    "-arm_uk_asm",
+    "-preprocess_assembly_files",
+    "-c99",
+    "--gnu_asm",
+    "-align8",
+    "-misalign_pack",
+    "-pack=8",
+    "-keepasmfiles",
+    "-keeptempfiles",
+    "-keepcppfiles",
+    "--long_long",
+    "-memory_access=default",
+    "--signed_chars",
+    "-g",
+    "-dwarf2",
+    "-Omoredebug",
+    "-arm_aapcs=v2",
+    "--switch_table",
+    "-cpu=cortexm7",
+    "-fpu=vfpv3_d16",
+    "-fsingle",
+    "-no_strict_thumb1_ual_syntax",
+    "-thumb",
+    "-thumb_lib",
+    "-MD",
+    "-c",
+    ]
+
+# 编译参数
+CFLAGS = [
+    "-DS32K314",
+    "-arm_uk_asm",
+    "-preprocess_assembly_files",
+    "-c99",
+    "--gnu_asm", 
+    "-align8",
+    "-misalign_pack",
+    "-pack=8",
+    "-keepasmfiles",
+    "-keeptempfiles",
+    "-keepcppfiles",
+    "--long_long",
+    "-memory_access=default",
+    "--signed_chars",
+    "-g",
+    "-dwarf2",
+    "-Omoredebug",
+    "-arm_aapcs=v2",
+    "--switch_table",
+    "-cpu=cortexm7",
+    "-fpu=vfpv3_d16",
+    "-fsingle",
+    "-no_strict_thumb1_ual_syntax",
+    "-thumb",
+    "-thumb_lib",
+    "-MD",
+    "-c",
+]
+LDFLAGS = [
+"-arm_uk_asm",
+"-c99",
+"--gnu_asm",
+"-align8",
+"-misalign_pack",
+"-pack=8",
+"--long_long",
+"-memory_access=default",
+"--signed_chars",
+"-g",
+"-dwarf2",
+"-hex",
+"-hex=bootloader.hex",
+"-e",
+"Reset_Handler",
+"-data_delete",
+"-delete",
+"-Ml",
+"-Ms",
+"-Mu",
+"-map",
+"-nostartfiles",
+"-arm_aapcs=v2",
+"--switch_table",
+"-cpu=cortexm7",
+"-no_strict_thumb1_ual_syntax",
+"-thumb",
+"-thumb_lib",
+]
+
+Comppath = "../src/Components/"
+Userpath = "../src/UserCode/"
+BswGenpath = "../davinci_cfg/Appl/"
+Mcalpath = "../src/ThirdParty/Mcal_S32k/Supply/"
+McalGenpath = "../mcal_cfg/mcal_config/output/"
+Linkerpath = "../src/ThirdParty/Mcal_S32k/Supply/Platform_TS_T40D34M40I0R0/build_files/"
+linkerfile = Linkerpath + "ghs/linker_flash_s32k314.ld"
+linkerfile1 = BswGenpath + "GenData/Os_Link.ld"
+
+# linkerfile = ' '.join(['-T '+l for l in ["../src/ThirdParty/Mcal_S32k/Supply/Platform_TS_T40D34M40I0R0/build_files/ghs/linker_flash_s32k314.ld", '../davinci_cfg/Appl/GenData/Os_Link.ld']])
+
+# 头文件路径
+CPPPATHS = [
+    Comppath + "Os/Implementation",
+    Comppath + "EcuM/Implementation",
+    Comppath + "BswM/Implementation",
+    Comppath + "Det/Implementation",
+    # Comppath + "VttMcu/Implementation",
+    Comppath + "VttCntrl/Implementation",
+    Comppath + "_Common/Implementation",
+    Comppath + "VStdLib/Implementation",
+    BswGenpath + "GenData",
+    BswGenpath + "GenData/Components",
+    
+    Mcalpath+"BaseNXP_TS_T40D34M40I0R0/include",
+    Mcalpath+"BaseNXP_TS_T40D34M40I0R0/header",
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/include",
+
+    Mcalpath+"Platform_TS_T40D34M40I0R0/include",
+    Mcalpath+"Rte_TS_T40D34M40I0R0/include",
+    
+    Mcalpath+"Mcu_TS_T40D34M40I0R0/include",
+    McalGenpath + "include",
+    # "include/drivers",
+]
+
+# =============================
+# 手动指定需要编译的源文件
+# =============================
+ASM = [
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/src/m7/ghs/startup_cm7.s",
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/src/m7/ghs/Vector_Table.s",
+    Comppath+"Os/Implementation/Os_Hal_ContextAsm.asm",
+
+
+    BswGenpath+"GenData/Os_Hal_EntryAsm_Lcfg.asm",
+]
+SRC = [
+    Comppath+"Os/Implementation/Os_AccessCheck.c",
+    Comppath+"Os/Implementation/Os_Alarm.c",
+    Comppath+"Os/Implementation/Os_Application.c",
+    Comppath+"Os/Implementation/Os_ArrayList.c",
+    Comppath+"Os/Implementation/Os_Barrier.c",
+    Comppath+"Os/Implementation/Os_Bit.c",
+    Comppath+"Os/Implementation/Os_BitArray.c",
+    Comppath+"Os/Implementation/Os_Core.c",
+    Comppath+"Os/Implementation/Os_Counter.c",
+    Comppath+"Os/Implementation/Os_Deque.c",
+    Comppath+"Os/Implementation/Os_Error.c",
+    Comppath+"Os/Implementation/Os_Event.c",
+    Comppath+"Os/Implementation/Os_Fifo.c",
+    Comppath+"Os/Implementation/Os_Fifo08.c",
+    Comppath+"Os/Implementation/Os_Fifo16.c",
+    Comppath+"Os/Implementation/Os_Fifo32.c",
+    Comppath+"Os/Implementation/Os_FifoRef.c",
+    Comppath+"Os/Implementation/Os_Hook.c",
+    Comppath+"Os/Implementation/Os_Interrupt.c",
+    Comppath+"Os/Implementation/Os_Ioc.c",
+    Comppath+"Os/Implementation/Os_Isr.c",
+    Comppath+"Os/Implementation/Os_Job.c",
+    Comppath+"Os/Implementation/Os_Lock.c",
+    Comppath+"Os/Implementation/Os_MemoryProtection.c",
+    Comppath+"Os/Implementation/Os_Peripheral.c",
+    Comppath+"Os/Implementation/Os_PriorityQueue.c",
+    Comppath+"Os/Implementation/Os_Resource.c",
+    Comppath+"Os/Implementation/Os_Scheduler.c",
+    Comppath+"Os/Implementation/Os_ScheduleTable.c",
+    Comppath+"Os/Implementation/Os_ServiceFunction.c",
+    Comppath+"Os/Implementation/Os_Spinlock.c",
+    Comppath+"Os/Implementation/Os_Stack.c",
+    Comppath+"Os/Implementation/Os_Task.c",
+    Comppath+"Os/Implementation/Os_Thread.c",
+    Comppath+"Os/Implementation/Os_Timer.c",
+    Comppath+"Os/Implementation/Os_TimingProtection.c",
+    Comppath+"Os/Implementation/Os_Trace.c",
+    Comppath+"Os/Implementation/Os_Trap.c",
+    Comppath+"Os/Implementation/Os_XSignal.c",
+
+    Comppath+"Os/Implementation/Os_Hal_Core.c",
+    Comppath+"Os/Implementation/Os_Hal_Context.c",
+    Comppath+"Os/Implementation/Os_Hal_Entry.c",
+    Comppath+"Os/Implementation/Os_Hal_Compiler_Arm.c",
+
+    Comppath+"EcuM/Implementation/EcuM.c",
+    Comppath+"BswM/Implementation/BswM.c",
+
+    BswGenpath+"GenData/Os_AccessCheck_Lcfg.c",
+    BswGenpath+"GenData/Os_Alarm_Lcfg.c",
+    BswGenpath+"GenData/Os_Application_Lcfg.c",
+    BswGenpath+"GenData/Os_Barrier_Lcfg.c",
+    BswGenpath+"GenData/Os_Core_Lcfg.c",
+    BswGenpath+"GenData/Os_Counter_Lcfg.c",
+    BswGenpath+"GenData/Os_Error_Lcfg.c",
+    BswGenpath+"GenData/Os_Hook_Lcfg.c",
+    BswGenpath+"GenData/Os_Ioc_Lcfg.c",
+    BswGenpath+"GenData/Os_Isr_Lcfg.c",
+    BswGenpath+"GenData/Os_MemoryProtection_Lcfg.c",
+    BswGenpath+"GenData/Os_Peripheral_Lcfg.c",
+    BswGenpath+"GenData/Os_Resource_Lcfg.c",
+    BswGenpath+"GenData/Os_Scheduler_Lcfg.c",
+    BswGenpath+"GenData/Os_ScheduleTable_Lcfg.c",
+    BswGenpath+"GenData/Os_ServiceFunction_Lcfg.c",
+    BswGenpath+"GenData/Os_Spinlock_Lcfg.c",
+    BswGenpath+"GenData/Os_Stack_Lcfg.c",
+    BswGenpath+"GenData/Os_Task_Lcfg.c",
+    BswGenpath+"GenData/Os_TimingProtection_Lcfg.c",
+    BswGenpath+"GenData/Os_Trace_Lcfg.c",
+    BswGenpath+"GenData/Os_XSignal_Lcfg.c",
+
+    BswGenpath+"GenData/Os_Hal_Context_Lcfg.c",
+    BswGenpath+"GenData/Os_Hal_Core_Lcfg.c",
+    BswGenpath+"GenData/Os_Hal_Entry_Lcfg.c",
+    BswGenpath+"GenData/Os_Hal_Interrupt_Lcfg.c",
+    BswGenpath+"GenData/Os_Hal_Kernel_Lcfg.c",
+    BswGenpath+"GenData/Os_Hal_MemoryProtection_Lcfg.c",
+    BswGenpath+"GenData/Os_Hal_Timer_Lcfg.c",
+
+    BswGenpath+"GenData/Rte.c",
+
+    BswGenpath+"GenData/EcuM_Cfg.c",
+    BswGenpath+"GenData/BswM_Lcfg.c",
+
+    BswGenpath+"Source/Os_Callout_Stubs.c",
+    BswGenpath+"Source/EcuM_Callout_Stubs.c",
+
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/src/system.c",
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/src/main.c",
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/src/m7/startup.c",
+    Mcalpath+"Platform_TS_T40D34M40I0R0/startup/src/m7/exceptions.c",
+
+    McalGenpath + "src/Clock_Ip_Cfg.c",
+    McalGenpath + "src/Clock_Ip_PBcfg.c",
+    McalGenpath + "src/IntCtrl_Ip_Cfg.c",
+    McalGenpath + "src/Mcu_Cfg.c",
+    McalGenpath + "src/Mcu_PBcfg.c",
+    McalGenpath + "src/Mpu_M7_Ip_Cfg.c",
+    McalGenpath + "src/OsIf_Cfg.c",
+    McalGenpath + "src/Platform_Cfg.c",
+    McalGenpath + "src/Platform_Ipw_Cfg.c",
+    McalGenpath + "src/Power_Ip_Cfg.c",
+    McalGenpath + "src/Power_Ip_PBcfg.c",
+    McalGenpath + "src/Ram_Ip_Cfg.c",
+    McalGenpath + "src/Ram_Ip_PBcfg.c",
+
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Data.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Divider.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_DividerTrigger.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_ExtOsc.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_FracDiv.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Frequency.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Gate.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_IntOsc.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Irq.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Monitor.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Pll.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_ProgFreqSwitch.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Selector.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Clock_Ip_Specific.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Mcu.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Mcu_Dem_Wrapper.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Mcu_Ipw.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_AEC.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_CortexM7.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_DCM_GPR.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_FLASH.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_MC_ME.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_MC_RGM.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_MC_RGM_Irq.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_PMC.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_PMC_Irq.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Power_Ip_Private.c",
+    Mcalpath + "Mcu_TS_T40D34M40I0R0/src/Ram_Ip.c",
+
+    Mcalpath+"BaseNXP_TS_T40D34M40I0R0/src/OsIf_Interrupts.c",
+    Mcalpath+"BaseNXP_TS_T40D34M40I0R0/src/OsIf_Timer_System_Internal_Systick.c",
+    Mcalpath+"BaseNXP_TS_T40D34M40I0R0/src/OsIf_Timer_System.c",
+    Mcalpath+"BaseNXP_TS_T40D34M40I0R0/src/OsIf_Timer.c",
+    Mcalpath+"Rte_TS_T40D34M40I0R0/src/SchM_Mcu.c",
+
+    # Userpath+"CtAp_AppIf.c",
+
+
+]
+
+
+
+# 应用环境
+env.Append(
+    ASFLAGS = ASMFLAGS,
+    CCFLAGS = CFLAGS,
+    CPPPATH = CPPPATHS,
+    LINKFLAGS = LDFLAGS,
+)
+env['LINKER_SCRIPT'] = linkerfile  
+env['PROGSUFFIX'] = '.elf'
+env['CCCOM'] = (
+    '$CC $_CPPINCFLAGS $CCFLAGS -o $TARGET $SOURCES'
+)
+
+env['ASCOM'] = (
+    '$AS $_CPPINCFLAGS $ASFLAGS -o $TARGET $SOURCES'
+)
+# print(env['LINKCOM'])
+env['LINKCOM'] = (
+    "$LINK $LINKFLAGS $__RPATH $_LIBDIRFLAGS -T $LINKER_SCRIPT $_LIBFLAGS -o $TARGET @filelist.txt"
+)
+print('TOOLS =', env.Dump('TOOLS'))
+objs = []
+for f in SRC:
+    obj = env.Object(target = f"{BUILD_DIR}/{f.replace(".c",".o")}", source = f)
+    objs.append(obj)
+for f in ASM:
+    obj = env.Object(target = f"{BUILD_DIR}/{os.path.splitext(f)[0]}.o", source = f)
+    objs.append(obj)
+
+filelist = "filelist.txt"
+with open(filelist, "w") as f:
+    for node in objs:
+        real_node = node if hasattr(node, 'abspath') else node[0]
+        f.write(real_node.abspath + '\n')
+# =============================
+# 生成目标文件
+# =============================
+elf = env.Program(target = f"{BUILD_DIR}/{PROJECT_NAME}", source = objs)
+
+# 额外生成 HEX 和 BIN
+# hexfile = env.Command(f"{BUILD_DIR}/{PROJECT_NAME}.hex", elf,
+#                       f"$OBJCOPY -O ihex $SOURCE $TARGET")
+# binfile = env.Command(f"{BUILD_DIR}/{PROJECT_NAME}.bin", elf,
+#                       f"$OBJCOPY -O binary $SOURCE $TARGET")
+
+# # 默认目标
+# Default([elf, hexfile, binfile])
